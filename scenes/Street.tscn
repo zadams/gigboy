@@ -3,9 +3,114 @@
 [ext_resource type="Script" uid="uid://dfxlo81ymte2e" path="res://scripts/Street.gd" id="1_abc123"]
 [ext_resource type="PackedScene" uid="uid://player123" path="res://scenes/Player.tscn" id="2_def456"]
 [ext_resource type="Script" uid="uid://d4j5lhxx5vnjt" path="res://scripts/Spawner.gd" id="3_ghi789"]
+[ext_resource type="Script" uid="uid://house123" path="res://scripts/House.gd" id="4_house"]
 
 [node name="Street" type="Node2D"]
 script = ExtResource("1_abc123")
+
+[node name="Background" type="ColorRect" parent="."]
+color = Color(0.2, 0.6, 0.2, 1)
+size = Vector2(800, 1200)
+position = Vector2(0, -600)
+
+[node name="Road" type="ColorRect" parent="."]
+color = Color(0.3, 0.3, 0.3, 1)
+size = Vector2(120, 1200)
+position = Vector2(340, -600)
+
+[node name="RoadLines" type="Node2D" parent="."]
+
+[node name="YellowLine1" type="ColorRect" parent="RoadLines"]
+color = Color(1, 1, 0, 1)
+size = Vector2(2, 20)
+position = Vector2(398, -580)
+
+[node name="YellowLine2" type="ColorRect" parent="RoadLines"]
+color = Color(1, 1, 0, 1)
+size = Vector2(2, 20)
+position = Vector2(398, -540)
+
+[node name="YellowLine3" type="ColorRect" parent="RoadLines"]
+color = Color(1, 1, 0, 1)
+size = Vector2(2, 20)
+position = Vector2(398, -500)
+
+[node name="YellowLine4" type="ColorRect" parent="RoadLines"]
+color = Color(1, 1, 0, 1)
+size = Vector2(2, 20)
+position = Vector2(398, -460)
+
+[node name="LeftSidewalk" type="ColorRect" parent="."]
+color = Color(0.7, 0.7, 0.7, 1)
+size = Vector2(40, 1200)
+position = Vector2(300, -600)
+
+[node name="RightSidewalk" type="ColorRect" parent="."]
+color = Color(0.7, 0.7, 0.7, 1)
+size = Vector2(40, 1200)
+position = Vector2(460, -600)
+
+[node name="Houses" type="Node2D" parent="."]
+
+[node name="House1" type="Node2D" parent="Houses"]
+script = ExtResource("4_house")
+position = Vector2(150, -500)
+subscriber = true
+house_number = 101
+
+[node name="House1Body" type="ColorRect" parent="House1"]
+color = Color(0.8, 0.6, 0.4, 1)
+size = Vector2(60, 40)
+position = Vector2(0, 0)
+
+[node name="House1Roof" type="ColorRect" parent="House1"]
+color = Color(0.6, 0.2, 0.2, 1)
+size = Vector2(70, 15)
+position = Vector2(-5, -15)
+
+[node name="House1Door" type="ColorRect" parent="House1"]
+color = Color(0.4, 0.2, 0.1, 1)
+size = Vector2(8, 12)
+position = Vector2(26, 28)
+
+[node name="House1Mailbox" type="ColorRect" parent="House1"]
+color = Color(0.2, 0.2, 0.8, 1)
+size = Vector2(6, 8)
+position = Vector2(70, 35)
+
+[node name="House1Area" type="StaticBody2D" parent="House1"]
+
+[node name="House1Collision" type="CollisionShape2D" parent="House1/House1Area"]
+
+[node name="House2" type="Node2D" parent="Houses"]
+script = ExtResource("4_house")
+position = Vector2(550, -400)
+subscriber = false
+house_number = 103
+
+[node name="House2Body" type="ColorRect" parent="House2"]
+color = Color(0.6, 0.8, 0.6, 1)
+size = Vector2(65, 45)
+position = Vector2(0, 0)
+
+[node name="House2Roof" type="ColorRect" parent="House2"]
+color = Color(0.3, 0.5, 0.3, 1)
+size = Vector2(75, 18)
+position = Vector2(-5, -18)
+
+[node name="House2Door" type="ColorRect" parent="House2"]
+color = Color(0.8, 0.1, 0.1, 1)
+size = Vector2(10, 14)
+position = Vector2(28, 31)
+
+[node name="House2Mailbox" type="ColorRect" parent="House2"]
+color = Color(0.8, 0.8, 0.2, 1)
+size = Vector2(6, 8)
+position = Vector2(-15, 40)
+
+[node name="House2Area" type="StaticBody2D" parent="House2"]
+
+[node name="House2Collision" type="CollisionShape2D" parent="House2/House2Area"]
 
 [node name="TileMap" type="TileMap" parent="."]
 

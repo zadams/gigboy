@@ -1,0 +1,30 @@
+[gd_scene load_steps=3 format=3 uid="uid://paper123"]
+
+[ext_resource type="Script" uid="uid://paper_script" path="res://scripts/Paper.gd" id="1_paper"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1"]
+size = Vector2(6, 4)
+
+[node name="Paper" type="RigidBody2D"]
+script = ExtResource("1_paper")
+gravity_scale = 2.0
+
+[node name="PaperSprite" type="ColorRect" parent="."]
+color = Color(1, 1, 1, 1)
+size = Vector2(6, 4)
+position = Vector2(-3, -2)
+
+[node name="PaperBand" type="ColorRect" parent="."]
+color = Color(0.8, 0.2, 0.2, 1)
+size = Vector2(6, 1)
+position = Vector2(-3, -0.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("RectangleShape2D_1")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="AreaCollision" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("RectangleShape2D_1")
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

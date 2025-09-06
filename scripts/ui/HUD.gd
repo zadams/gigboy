@@ -1,6 +1,7 @@
 extends Control
 
 @onready var cash_label = $TopPanel/CashLabel
+@onready var score_label = $TopPanel/ScoreLabel
 @onready var day_label = $TopPanel/DayLabel
 @onready var difficulty_label = $TopPanel/DifficultyLabel
 @onready var orders_list = $OrdersPanel/OrdersList
@@ -33,9 +34,15 @@ func _process(delta):
 	_update_minimap()
 
 func _update_display():
-	# Update cash
-	if cash_label:
-		cash_label.text = "$" + str(GameState.get_current_cash())
+	var player = get_tree().get_first_node_in_group("player")
+	
+	# Update papers count
+	if cash_label and player:
+		cash_label.text = "PAPERS: " + str(player.papers_count)
+	
+	# Update score
+	if score_label and player:
+		score_label.text = "SCORE: " + str(player.score)
 	
 	# Update day
 	if day_label:
@@ -119,9 +126,9 @@ func _on_order_picked_up(order):
 		photo_hint.visible = true
 		var tween = create_tween()
 		tween.tween_property(photo_hint, "modulate", Color.TRANSPARENT, 0.5)
-		tween.tween_delay(2.0)
+		tween.tween_interval(2.0)
 		tween.tween_property(photo_hint, "modulate", Color.WHITE, 0.5)
-		tween.tween_delay(1.0)
+		tween.tween_interval(1.0)
 		tween.tween_callback(func(): photo_hint.visible = false)
 
 func _on_order_delivered(order, on_time: bool, photo_score: float):

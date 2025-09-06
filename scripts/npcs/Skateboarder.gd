@@ -126,6 +126,6 @@ func _fall_off_board():
 		var tween = create_tween()
 		tween.parallel().tween_property(sprite, "rotation", PI, 0.6)
 		tween.parallel().tween_property(sprite, "position:y", 20, 0.6)
-		tween.tween_delay(1.0)
+		tween.tween_interval(1.0)
 		tween.parallel().tween_property(sprite, "rotation", 0, 0.4)
 		tween.parallel().tween_property(sprite, "position:y", 0, 0.4)

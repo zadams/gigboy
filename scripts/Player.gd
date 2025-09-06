@@ -11,17 +11,19 @@ signal photo_taken(quality_score: float)
 @export var acceleration: float = 600.0
 @export var friction: float = 400.0
 
-var current_lane: int = 2  # Start in middle lane (0-indexed, so lane 2 of 5)
-var target_lane: int = 2
+var current_lane: int = 1  # Start in middle lane (0-indexed, so lane 1 of 3)
+var target_lane: int = 1
 var is_stunned: bool = false
 var stun_timer: float = 0.0
 var carried_orders: Array = []
+var papers_count: int = 20
+var score: int = 0
 
-const MAX_LANES = 5
-const LANE_WIDTH = 64.0  # pixels between lane centers
-const BASE_LANE_X = 320.0  # X position of lane 0
+const MAX_LANES = 3
+const LANE_WIDTH = 40.0  # pixels between lane centers  
+const BASE_LANE_X = 360.0  # X position of lane 0 (left side of road)
 
-@onready var sprite = $Sprite2D
+@onready var sprite = $PlayerBody
 @onready var collision_shape = $CollisionShape2D
 @onready var stun_timer_node = $StunTimer
 
@@ -29,7 +31,7 @@ func _ready():
 	position.x = BASE_LANE_X + current_lane * LANE_WIDTH
 	target_lane = current_lane
 	
-	if stun_timer_node:
+	if stun_timer_node and not stun_timer_node.timeout.is_connected(_on_stun_timeout):
 		stun_timer_node.timeout.connect(_on_stun_timeout)
 
 func _physics_process(delta):
@@ -51,8 +53,8 @@ func handle_input():
 	elif Input.is_action_just_pressed("ui_right"):
 		move_to_lane(current_lane + 1)
 	
-	if Input.is_action_just_pressed("throw_order") and carried_orders.size() > 0:
-		throw_order(carried_orders[0])
+	if Input.is_action_just_pressed("throw_order") and papers_count > 0:
+		throw_paper()
 	
 	if Input.is_action_just_pressed("take_photo"):
 		take_photo()
@@ -136,6 +138,33 @@ func pickup_order(order) -> bool:
 		carried_orders.append(order)
 		return true
 	return false
+
+func throw_paper():
+	if papers_count <= 0:
+		return
+	
+	papers_count -= 1
+	
+	# Load paper scene
+	var paper_scene = preload("res://scenes/Paper.tscn")
+	var paper = paper_scene.instantiate()
+	
+	# Add paper to the scene
+	get_parent().add_child(paper)
+	paper.global_position = global_position + Vector2(0, -10)
+	
+	# Determine throw direction based on input or default to left
+	var throw_direction = Vector2(-1, 0)  # Default throw left
+	if Input.is_action_pressed("ui_right"):
+		throw_direction = Vector2(1, 0)  # Throw right
+	
+	paper.throw_paper(throw_direction)
+	
+	print("Paper thrown! Papers remaining: ", papers_count)
+
+func add_score(points: int):
+	score += points
+	print("Score: ", score)
 
 func _check_delivery_accuracy(order) -> bool:
 	# This would check if we're close to the correct address

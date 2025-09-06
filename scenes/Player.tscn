@@ -8,9 +8,55 @@ size = Vector2(32, 48)
 [node name="Player" type="CharacterBody2D"]
 script = ExtResource("1_player")
 
-[node name="Sprite2D" type="Sprite2D" parent="."]
-modulate = Color(0.2, 0.8, 0.2, 1)
-scale = Vector2(2, 2)
+[node name="PlayerBody" type="ColorRect" parent="."]
+color = Color(1, 0.8, 0.6, 1)
+size = Vector2(8, 12)
+position = Vector2(-4, -18)
+
+[node name="PlayerShirt" type="ColorRect" parent="."]
+color = Color(0.2, 0.4, 0.8, 1)
+size = Vector2(8, 8)
+position = Vector2(-4, -12)
+
+[node name="PlayerHat" type="ColorRect" parent="."]
+color = Color(0.8, 0.2, 0.2, 1)
+size = Vector2(6, 3)
+position = Vector2(-3, -20)
+
+[node name="BikeFrame" type="ColorRect" parent="."]
+color = Color(0.8, 0.1, 0.1, 1)
+size = Vector2(12, 2)
+position = Vector2(-6, -4)
+
+[node name="BikeHandlebar" type="ColorRect" parent="."]
+color = Color(0.5, 0.5, 0.5, 1)
+size = Vector2(8, 1)
+position = Vector2(-4, -8)
+
+[node name="FrontWheel" type="ColorRect" parent="."]
+color = Color(0.1, 0.1, 0.1, 1)
+size = Vector2(8, 8)
+position = Vector2(-10, 0)
+
+[node name="FrontWheelSpokes" type="ColorRect" parent="."]
+color = Color(0.7, 0.7, 0.7, 1)
+size = Vector2(1, 8)
+position = Vector2(-6, 0)
+
+[node name="RearWheel" type="ColorRect" parent="."]
+color = Color(0.1, 0.1, 0.1, 1)
+size = Vector2(8, 8)
+position = Vector2(4, 0)
+
+[node name="RearWheelSpokes" type="ColorRect" parent="."]
+color = Color(0.7, 0.7, 0.7, 1)
+size = Vector2(1, 8)
+position = Vector2(8, 0)
+
+[node name="NewspaperBag" type="ColorRect" parent="."]
+color = Color(0.4, 0.3, 0.2, 1)
+size = Vector2(6, 4)
+position = Vector2(2, -12)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("RectangleShape2D_1")

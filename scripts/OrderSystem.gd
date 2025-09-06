@@ -5,7 +5,7 @@ signal order_picked_up(order)
 signal order_delivered(order, on_time: bool, photo_score: float)
 signal order_failed(order, reason: String)
 
-class_name OrderClass extends RefCounted:
+class OrderClass extends RefCounted:
 	var id: String
 	var vendor_id: String
 	var address: int

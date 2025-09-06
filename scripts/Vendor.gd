@@ -1,7 +1,7 @@
 extends StaticBody2D
 
 @export var vendor_id: String = ""
-@export var gig_types: Array[String] = ["food"]
+@export var gig_types: Array = ["food"]
 @export var is_active: bool = true
 
 @onready var label = $Label

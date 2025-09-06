@@ -15,9 +15,6 @@ func _ready():
 	GameState.game_over.connect(_on_game_over)
 	PhotoSystem.photo_captured.connect(_on_photo_captured)
 	
-	# Connect to AudioManager for audio events
-	_setup_audio_connections()
-	
 	# Start first day
 	start_day("res://data/levels/suburb_day1.json")
 
@@ -83,16 +80,22 @@ func toggle_settings():
 func _setup_audio_connections():
 	# Connect game events to audio manager
 	if player:
-		player.crashed.connect(AudioManager.on_player_crash)
-		player.order_delivered.connect(_on_player_order_delivered)
+		if not player.crashed.is_connected(AudioManager.on_player_crash):
+			player.crashed.connect(AudioManager.on_player_crash)
+		if not player.order_delivered.is_connected(_on_player_order_delivered):
+			player.order_delivered.connect(_on_player_order_delivered)
 	
 	# Connect OrderSystem events
-	OrderSystem.order_picked_up.connect(_on_order_picked_up)
-	OrderSystem.order_delivered.connect(_on_order_delivered)
-	OrderSystem.order_failed.connect(_on_order_failed)
+	if not OrderSystem.order_picked_up.is_connected(_on_order_picked_up):
+		OrderSystem.order_picked_up.connect(_on_order_picked_up)
+	if not OrderSystem.order_delivered.is_connected(_on_order_delivered):
+		OrderSystem.order_delivered.connect(_on_order_delivered)
+	if not OrderSystem.order_failed.is_connected(_on_order_failed):
+		OrderSystem.order_failed.connect(_on_order_failed)
 	
 	# Connect PhotoSystem events
-	PhotoSystem.photo_captured.connect(_on_photo_captured_for_audio)
+	if not PhotoSystem.photo_captured.is_connected(_on_photo_captured_for_audio):
+		PhotoSystem.photo_captured.connect(_on_photo_captured_for_audio)
 
 func _on_player_order_delivered(order, success: bool):
 	if success:
