@@ -1,0 +1,172 @@
+[gd_scene load_steps=2 format=3 uid="uid://ph5wi1nxq7xw"]
+
+[ext_resource type="Script" uid="uid://4dtxexnycg4h" path="res://scripts/ui/SettingsMenu.gd" id="1_settings"]
+
+[node name="SettingsMenu" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_settings")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.8)
+
+[node name="SettingsPanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -250.0
+offset_top = -200.0
+offset_right = 250.0
+offset_bottom = 200.0
+modulate = Color(0.2, 0.2, 0.3, 1)
+
+[node name="TitleLabel" type="Label" parent="SettingsPanel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 50.0
+text = "SETTINGS"
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="SettingsContainer" type="VBoxContainer" parent="SettingsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = 60.0
+offset_right = -30.0
+offset_bottom = -60.0
+
+[node name="DifficultyContainer" type="HBoxContainer" parent="SettingsPanel/SettingsContainer"]
+layout_mode = 2
+
+[node name="DifficultyLabel" type="Label" parent="SettingsPanel/SettingsContainer/DifficultyContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Difficulty:"
+vertical_alignment = 1
+
+[node name="DifficultyOptionButton" type="OptionButton" parent="SettingsPanel/SettingsContainer/DifficultyContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 1
+item_count = 3
+popup/item_0/text = "Easy Street"
+popup/item_1/text = "Middle Road"
+popup/item_1/id = 1
+popup/item_2/text = "Hard Way"
+popup/item_2/id = 2
+
+[node name="ToneContainer" type="HBoxContainer" parent="SettingsPanel/SettingsContainer"]
+layout_mode = 2
+
+[node name="ToneLabel" type="Label" parent="SettingsPanel/SettingsContainer/ToneContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Tone:"
+vertical_alignment = 1
+
+[node name="ToneOptionButton" type="OptionButton" parent="SettingsPanel/SettingsContainer/ToneContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 2
+popup/item_0/text = "Family Friendly"
+popup/item_1/text = "Edgier"
+popup/item_1/id = 1
+
+[node name="HSeparator" type="HSeparator" parent="SettingsPanel/SettingsContainer"]
+layout_mode = 2
+
+[node name="VolumeContainer" type="VBoxContainer" parent="SettingsPanel/SettingsContainer"]
+layout_mode = 2
+
+[node name="MasterVolumeContainer" type="HBoxContainer" parent="SettingsPanel/SettingsContainer/VolumeContainer"]
+layout_mode = 2
+
+[node name="MasterVolumeLabel" type="Label" parent="SettingsPanel/SettingsContainer/VolumeContainer/MasterVolumeContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Master Volume:"
+vertical_alignment = 1
+
+[node name="MasterVolumeSlider" type="HSlider" parent="SettingsPanel/SettingsContainer/VolumeContainer/MasterVolumeContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+step = 1.0
+value = 80.0
+
+[node name="MusicVolumeContainer" type="HBoxContainer" parent="SettingsPanel/SettingsContainer/VolumeContainer"]
+layout_mode = 2
+
+[node name="MusicVolumeLabel" type="Label" parent="SettingsPanel/SettingsContainer/VolumeContainer/MusicVolumeContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Music Volume:"
+vertical_alignment = 1
+
+[node name="MusicVolumeSlider" type="HSlider" parent="SettingsPanel/SettingsContainer/VolumeContainer/MusicVolumeContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+step = 1.0
+value = 70.0
+
+[node name="SFXVolumeContainer" type="HBoxContainer" parent="SettingsPanel/SettingsContainer/VolumeContainer"]
+layout_mode = 2
+
+[node name="SFXVolumeLabel" type="Label" parent="SettingsPanel/SettingsContainer/VolumeContainer/SFXVolumeContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "SFX Volume:"
+vertical_alignment = 1
+
+[node name="SFXVolumeSlider" type="HSlider" parent="SettingsPanel/SettingsContainer/VolumeContainer/SFXVolumeContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+max_value = 100.0
+step = 1.0
+value = 90.0
+
+[node name="ButtonContainer" type="HBoxContainer" parent="SettingsPanel"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 30.0
+offset_top = -50.0
+offset_right = -30.0
+offset_bottom = -10.0
+
+[node name="CancelButton" type="Button" parent="SettingsPanel/ButtonContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Cancel"
+
+[node name="ApplyButton" type="Button" parent="SettingsPanel/ButtonContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Apply"
+
+[connection signal="item_selected" from="SettingsPanel/SettingsContainer/DifficultyContainer/DifficultyOptionButton" to="." method="_on_difficulty_option_button_item_selected"]
+[connection signal="item_selected" from="SettingsPanel/SettingsContainer/ToneContainer/ToneOptionButton" to="." method="_on_tone_option_button_item_selected"]
+[connection signal="value_changed" from="SettingsPanel/SettingsContainer/VolumeContainer/MasterVolumeContainer/MasterVolumeSlider" to="." method="_on_master_volume_slider_value_changed"]
+[connection signal="value_changed" from="SettingsPanel/SettingsContainer/VolumeContainer/MusicVolumeContainer/MusicVolumeSlider" to="." method="_on_music_volume_slider_value_changed"]
+[connection signal="value_changed" from="SettingsPanel/SettingsContainer/VolumeContainer/SFXVolumeContainer/SFXVolumeSlider" to="." method="_on_sfx_volume_slider_value_changed"]
+[connection signal="pressed" from="SettingsPanel/ButtonContainer/CancelButton" to="." method="_on_cancel_button_pressed"]
+[connection signal="pressed" from="SettingsPanel/ButtonContainer/ApplyButton" to="." method="_on_apply_button_pressed"]

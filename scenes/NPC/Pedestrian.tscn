@@ -1,0 +1,30 @@
+[gd_scene load_steps=4 format=3 uid="uid://bbg3fc74oupkr"]
+
+[ext_resource type="Script" uid="uid://bt72dsnefau2r" path="res://scripts/npcs/Pedestrian.gd" id="1_pedestrian"]
+[ext_resource type="Script" uid="uid://njgthne7a7p5" path="res://scripts/HazardAI.gd" id="2_ai"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_pedestrian"]
+height = 32.0
+
+[node name="Pedestrian" type="CharacterBody2D" groups=["hazards", "npcs", "pedestrians"]]
+script = ExtResource("1_pedestrian")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.6, 0.4, 0.8, 1)
+scale = Vector2(1.2, 2.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_pedestrian")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="AreaCollision" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CapsuleShape2D_pedestrian")
+
+[node name="HazardAI" type="Node" parent="."]
+script = ExtResource("2_ai")
+ai_pattern = 3
+movement_speed = 60.0
+stun_duration = 1.5
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

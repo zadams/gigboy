@@ -1,0 +1,151 @@
+{
+  "seed": 42,
+  "tileset": "suburb_a",
+  "lanes": 5,
+  "length_m": 600,
+  "theme": "suburban",
+  "weather": "clear",
+  "time_of_day": "morning",
+  "goal": {
+    "min_cash": 40,
+    "bonus_cash": 60,
+    "time_limit_minutes": 15
+  },
+  "vendors": [
+    {
+      "id": "taco_temple", 
+      "name": "Taco Temple",
+      "lane": 2, 
+      "pos_m": 80, 
+      "gig_types": ["food"],
+      "specialty": "mexican",
+      "avg_prep_time": 3.0,
+      "subscriber": true
+    },
+    {
+      "id": "freshmart", 
+      "name": "FreshMart",
+      "lane": 4, 
+      "pos_m": 220, 
+      "gig_types": ["groceries", "pharmacy"],
+      "specialty": "convenience",
+      "avg_prep_time": 2.0,
+      "subscriber": false
+    },
+    {
+      "id": "pizza_palace",
+      "name": "Pizza Palace", 
+      "lane": 1,
+      "pos_m": 380,
+      "gig_types": ["food"],
+      "specialty": "italian",
+      "avg_prep_time": 5.0,
+      "subscriber": true
+    }
+  ],
+  "addresses": [
+    {
+      "num": 101, 
+      "lane": 1, 
+      "pos_m": 140, 
+      "subscriber": true,
+      "address_type": "house",
+      "special_instructions": "Leave at door"
+    },
+    {
+      "num": 103, 
+      "lane": 3, 
+      "pos_m": 185, 
+      "subscriber": false,
+      "address_type": "apartment",
+      "special_instructions": "Buzz apt 2B"
+    },
+    {
+      "num": 105,
+      "lane": 5,
+      "pos_m": 290,
+      "subscriber": true,
+      "address_type": "house",
+      "special_instructions": "Beware of dog"
+    },
+    {
+      "num": 107,
+      "lane": 2,
+      "pos_m": 420,
+      "subscriber": false,
+      "address_type": "house",
+      "special_instructions": "Ring doorbell twice"
+    },
+    {
+      "num": 109,
+      "lane": 4,
+      "pos_m": 520,
+      "subscriber": true,
+      "address_type": "townhouse",
+      "special_instructions": "Side entrance"
+    }
+  ],
+  "hazards": [
+    {
+      "type": "car",
+      "lane": 5,
+      "pos_m": 160,
+      "pattern": "pass_by",
+      "speed_mult": 1.0,
+      "car_type": "sedan"
+    },
+    {
+      "type": "pedestrian",
+      "lane": 1,
+      "pos_m": 200,
+      "pattern": "patrol",
+      "pedestrian_type": "walker"
+    },
+    {
+      "type": "westie",
+      "lane": 2,
+      "pos_m": 260,
+      "pattern": "chase",
+      "chase_distance": 120,
+      "bark_frequency": 2.0
+    },
+    {
+      "type": "pee_puddle",
+      "lane": 2,
+      "pos_m": 275,
+      "pattern": "static",
+      "lifetime_s": 30
+    },
+    {
+      "type": "skateboarder",
+      "lane": 3,
+      "pos_m": 350,
+      "pattern": "pass_by",
+      "speed_mult": 1.2,
+      "trick_probability": 0.3
+    },
+    {
+      "type": "car",
+      "lane": 4,
+      "pos_m": 450,
+      "pattern": "pass_by",
+      "speed_mult": 0.8,
+      "car_type": "truck"
+    }
+  ],
+  "environmental_features": [
+    {
+      "type": "sprinkler",
+      "lane": 1,
+      "pos_m": 300,
+      "active_duration": 10,
+      "cycle_time": 45
+    },
+    {
+      "type": "construction_cone",
+      "lane": 5,
+      "pos_m": 400,
+      "blocks_lane": false
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+[gd_scene load_steps=4 format=3 uid="uid://djfuqxlm8xw7x"]
+
+[ext_resource type="Script" uid="uid://dfxlo81ymte2e" path="res://scripts/Street.gd" id="1_abc123"]
+[ext_resource type="PackedScene" uid="uid://player123" path="res://scenes/Player.tscn" id="2_def456"]
+[ext_resource type="Script" uid="uid://d4j5lhxx5vnjt" path="res://scripts/Spawner.gd" id="3_ghi789"]
+
+[node name="Street" type="Node2D"]
+script = ExtResource("1_abc123")
+
+[node name="TileMap" type="TileMap" parent="."]
+
+[node name="Player" parent="." groups=["player"] instance=ExtResource("2_def456")]
+position = Vector2(384, 500)
+
+[node name="Vendors" type="Node2D" parent="."]
+
+[node name="Hazards" type="Node2D" parent="."]
+
+[node name="NPCs" type="Node2D" parent="."]
+
+[node name="Orders" type="Node2D" parent="."]
+
+[node name="Spawner" type="Node" parent="."]
+script = ExtResource("3_ghi789")

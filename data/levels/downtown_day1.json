@@ -1,0 +1,205 @@
+{
+  "seed": 84,
+  "tileset": "downtown_a",
+  "lanes": 5,
+  "length_m": 800,
+  "theme": "urban",
+  "weather": "overcast",
+  "time_of_day": "afternoon",
+  "goal": {
+    "min_cash": 55,
+    "bonus_cash": 80,
+    "time_limit_minutes": 18
+  },
+  "vendors": [
+    {
+      "id": "burger_barn",
+      "name": "Burger Barn",
+      "lane": 1,
+      "pos_m": 120,
+      "gig_types": ["food"],
+      "specialty": "american",
+      "avg_prep_time": 4.0,
+      "subscriber": true
+    },
+    {
+      "id": "corner_deli",
+      "name": "Corner Deli",
+      "lane": 3,
+      "pos_m": 280,
+      "gig_types": ["food", "groceries"],
+      "specialty": "deli",
+      "avg_prep_time": 2.5,
+      "subscriber": false
+    },
+    {
+      "id": "city_pharmacy",
+      "name": "City Pharmacy",
+      "lane": 5,
+      "pos_m": 450,
+      "gig_types": ["pharmacy"],
+      "specialty": "medical",
+      "avg_prep_time": 6.0,
+      "subscriber": true
+    },
+    {
+      "id": "coffee_central",
+      "name": "Coffee Central",
+      "lane": 2,
+      "pos_m": 600,
+      "gig_types": ["food"],
+      "specialty": "coffee",
+      "avg_prep_time": 1.5,
+      "subscriber": false
+    }
+  ],
+  "addresses": [
+    {
+      "num": 201,
+      "lane": 2,
+      "pos_m": 180,
+      "subscriber": true,
+      "address_type": "office_building",
+      "special_instructions": "Floor 3, Suite 301"
+    },
+    {
+      "num": 203,
+      "lane": 4,
+      "pos_m": 220,
+      "subscriber": false,
+      "address_type": "apartment",
+      "special_instructions": "Doorman will sign"
+    },
+    {
+      "num": 205,
+      "lane": 1,
+      "pos_m": 350,
+      "subscriber": true,
+      "address_type": "retail_shop",
+      "special_instructions": "Back entrance"
+    },
+    {
+      "num": 207,
+      "lane": 3,
+      "pos_m": 480,
+      "subscriber": false,
+      "address_type": "office_building",
+      "special_instructions": "Security desk"
+    },
+    {
+      "num": 209,
+      "lane": 5,
+      "pos_m": 580,
+      "subscriber": true,
+      "address_type": "apartment",
+      "special_instructions": "Intercom #209"
+    },
+    {
+      "num": 211,
+      "lane": 2,
+      "pos_m": 680,
+      "subscriber": false,
+      "address_type": "restaurant",
+      "special_instructions": "Staff entrance"
+    }
+  ],
+  "hazards": [
+    {
+      "type": "car",
+      "lane": 1,
+      "pos_m": 100,
+      "pattern": "pass_by",
+      "speed_mult": 1.1,
+      "car_type": "taxi"
+    },
+    {
+      "type": "car",
+      "lane": 4,
+      "pos_m": 150,
+      "pattern": "pass_by",
+      "speed_mult": 0.9,
+      "car_type": "bus"
+    },
+    {
+      "type": "pedestrian",
+      "lane": 2,
+      "pos_m": 200,
+      "pattern": "random",
+      "pedestrian_type": "phone_user"
+    },
+    {
+      "type": "pedestrian",
+      "lane": 3,
+      "pos_m": 250,
+      "pattern": "patrol",
+      "pedestrian_type": "jogger"
+    },
+    {
+      "type": "skateboarder",
+      "lane": 1,
+      "pos_m": 320,
+      "pattern": "pass_by",
+      "speed_mult": 1.3,
+      "trick_probability": 0.5
+    },
+    {
+      "type": "car",
+      "lane": 5,
+      "pos_m": 380,
+      "pattern": "pass_by",
+      "speed_mult": 1.2,
+      "car_type": "van"
+    },
+    {
+      "type": "pedestrian",
+      "lane": 4,
+      "pos_m": 420,
+      "pattern": "patrol",
+      "pedestrian_type": "walker"
+    },
+    {
+      "type": "westie",
+      "lane": 3,
+      "pos_m": 500,
+      "pattern": "chase",
+      "chase_distance": 100,
+      "bark_frequency": 1.5
+    },
+    {
+      "type": "pee_puddle",
+      "lane": 3,
+      "pos_m": 520,
+      "pattern": "static",
+      "lifetime_s": 25
+    },
+    {
+      "type": "car",
+      "lane": 2,
+      "pos_m": 650,
+      "pattern": "pass_by",
+      "speed_mult": 1.0,
+      "car_type": "sedan"
+    }
+  ],
+  "environmental_features": [
+    {
+      "type": "construction_zone",
+      "lane": 4,
+      "pos_m": 300,
+      "length_m": 50,
+      "reduces_speed": true
+    },
+    {
+      "type": "fire_hydrant",
+      "lane": 1,
+      "pos_m": 400,
+      "blocks_lane": false
+    },
+    {
+      "type": "street_vendor",
+      "lane": 2,
+      "pos_m": 550,
+      "attracts_pedestrians": true
+    }
+  ]
+}

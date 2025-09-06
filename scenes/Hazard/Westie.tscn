@@ -1,0 +1,37 @@
+[gd_scene load_steps=4 format=3 uid="uid://dae5lirw5lnxv"]
+
+[ext_resource type="Script" uid="uid://c8bwieteu4mo8" path="res://scripts/hazards/Westie.gd" id="1_westie"]
+[ext_resource type="Script" uid="uid://njgthne7a7p5" path="res://scripts/HazardAI.gd" id="2_ai"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_westie"]
+radius = 16.0
+
+[node name="Westie" type="CharacterBody2D" groups=["hazards", "npcs", "westie"]]
+script = ExtResource("1_westie")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 1, 1)
+scale = Vector2(2, 2)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_westie")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="AreaCollision" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CircleShape2D_westie")
+
+[node name="HazardAI" type="Node" parent="."]
+script = ExtResource("2_ai")
+ai_pattern = 2
+movement_speed = 80.0
+chase_speed = 120.0
+detection_range = 150.0
+stun_duration = 1.0
+
+[node name="PeeTimer" type="Timer" parent="."]
+wait_time = 5.0
+autostart = true
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]
+[connection signal="timeout" from="PeeTimer" to="." method="_on_pee_timer_timeout"]

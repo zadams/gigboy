@@ -1,0 +1,39 @@
+[gd_scene load_steps=2 format=3 uid="uid://order123"]
+
+[ext_resource type="Script" uid="uid://dlov07jurd4cm" path="res://scripts/Order.gd" id="1_order"]
+
+[node name="Order" type="Node2D"]
+script = ExtResource("1_order")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(1, 1, 0.4, 0.8)
+scale = Vector2(1.5, 1.5)
+
+[node name="Label" type="Label" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -25.0
+offset_top = -10.0
+offset_right = 25.0
+offset_bottom = 10.0
+text = "ORDER"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="TimerBar" type="ProgressBar" parent="."]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -30.0
+offset_top = 15.0
+offset_right = 30.0
+offset_bottom = 25.0
+max_value = 1.0
+step = 0.01
+value = 1.0
+show_percentage = false

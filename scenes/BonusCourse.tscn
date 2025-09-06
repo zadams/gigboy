@@ -1,0 +1,55 @@
+[gd_scene load_steps=3 format=3 uid="uid://cfai61onw3tke"]
+
+[ext_resource type="Script" uid="uid://cd3ud3u4clucf" path="res://scripts/BonusCourse.gd" id="1_bonus"]
+[ext_resource type="PackedScene" uid="uid://player123" path="res://scenes/Player.tscn" id="2_player"]
+
+[node name="BonusCourse" type="Node2D"]
+script = ExtResource("1_bonus")
+
+[node name="TileMap" type="TileMap" parent="."]
+
+[node name="Player" parent="." groups=["player"] instance=ExtResource("2_player")]
+position = Vector2(384, 500)
+
+[node name="Obstacles" type="Node2D" parent="."]
+
+[node name="PhotoTargets" type="Node2D" parent="."]
+
+[node name="Checkpoints" type="Node2D" parent="."]
+
+[node name="TrainingUI" type="CanvasLayer" parent="."]
+
+[node name="ObjectivesList" type="VBoxContainer" parent="TrainingUI"]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -250.0
+offset_top = 20.0
+offset_right = -20.0
+offset_bottom = 200.0
+
+[node name="ObjectivesTitle" type="Label" parent="TrainingUI/ObjectivesList"]
+layout_mode = 2
+text = "Training Objectives:"
+theme_override_font_sizes/font_size = 18
+
+[node name="Timer" type="Label" parent="TrainingUI"]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -50.0
+offset_top = 20.0
+offset_right = 50.0
+offset_bottom = 50.0
+text = "5:00"
+theme_override_font_sizes/font_size = 24
+horizontal_alignment = 1
+
+[node name="Score" type="Label" parent="TrainingUI"]
+anchors_preset = 4
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 120.0
+offset_bottom = 50.0
+text = "Score: 0"
+theme_override_font_sizes/font_size = 18

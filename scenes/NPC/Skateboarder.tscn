@@ -1,0 +1,31 @@
+[gd_scene load_steps=4 format=3 uid="uid://dtefmt5ml7vo7"]
+
+[ext_resource type="Script" uid="uid://ol2ypoliurth" path="res://scripts/npcs/Skateboarder.gd" id="1_skater"]
+[ext_resource type="Script" uid="uid://njgthne7a7p5" path="res://scripts/HazardAI.gd" id="2_ai"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_skater"]
+radius = 12.0
+height = 36.0
+
+[node name="Skateboarder" type="CharacterBody2D" groups=["hazards", "npcs", "skateboarders"]]
+script = ExtResource("1_skater")
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+modulate = Color(0.2, 0.8, 0.6, 1)
+scale = Vector2(1.5, 3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_skater")
+
+[node name="Area2D" type="Area2D" parent="."]
+
+[node name="AreaCollision" type="CollisionShape2D" parent="Area2D"]
+shape = SubResource("CapsuleShape2D_skater")
+
+[node name="HazardAI" type="Node" parent="."]
+script = ExtResource("2_ai")
+ai_pattern = 1
+movement_speed = 150.0
+stun_duration = 0.5
+
+[connection signal="body_entered" from="Area2D" to="." method="_on_area_2d_body_entered"]

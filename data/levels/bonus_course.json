@@ -1,0 +1,172 @@
+{
+  "seed": 123,
+  "tileset": "bonus_course",
+  "lanes": 5,
+  "length_m": 400,
+  "theme": "training",
+  "weather": "clear",
+  "time_of_day": "day",
+  "goal": {
+    "min_cash": 0,
+    "bonus_cash": 20,
+    "time_limit_minutes": 8,
+    "training_objectives": [
+      "Complete course under 5 minutes",
+      "Hit all photo targets with 80%+ accuracy",
+      "Navigate all obstacle sections without crashing"
+    ]
+  },
+  "vendors": [
+    {
+      "id": "training_station",
+      "name": "Training Station",
+      "lane": 3,
+      "pos_m": 50,
+      "gig_types": ["food", "groceries", "pharmacy"],
+      "specialty": "training",
+      "avg_prep_time": 0.5,
+      "subscriber": true
+    }
+  ],
+  "addresses": [
+    {
+      "num": 1,
+      "lane": 1,
+      "pos_m": 150,
+      "subscriber": true,
+      "address_type": "checkpoint",
+      "special_instructions": "Photo target A"
+    },
+    {
+      "num": 2,
+      "lane": 4,
+      "pos_m": 200,
+      "subscriber": true,
+      "address_type": "checkpoint",
+      "special_instructions": "Photo target B"
+    },
+    {
+      "num": 3,
+      "lane": 2,
+      "pos_m": 280,
+      "subscriber": true,
+      "address_type": "checkpoint",
+      "special_instructions": "Photo target C"
+    },
+    {
+      "num": 4,
+      "lane": 5,
+      "pos_m": 350,
+      "subscriber": true,
+      "address_type": "checkpoint",
+      "special_instructions": "Final target"
+    }
+  ],
+  "hazards": [
+  ],
+  "training_obstacles": [
+    {
+      "type": "slalom_cones",
+      "lane": 2,
+      "pos_m": 100,
+      "width": 3,
+      "cone_spacing": 20
+    },
+    {
+      "type": "speed_boost",
+      "lane": 3,
+      "pos_m": 120,
+      "boost_multiplier": 1.5,
+      "duration": 2.0
+    },
+    {
+      "type": "narrow_passage",
+      "lane": 4,
+      "pos_m": 170,
+      "width": 1.5,
+      "length": 30
+    },
+    {
+      "type": "jump_ramp",
+      "lane": 1,
+      "pos_m": 220,
+      "jump_distance": 40,
+      "landing_zone_width": 2
+    },
+    {
+      "type": "moving_barrier",
+      "lane": 3,
+      "pos_m": 250,
+      "movement_pattern": "horizontal",
+      "speed": 50,
+      "range": 60
+    },
+    {
+      "type": "precision_gate",
+      "lane": 5,
+      "pos_m": 300,
+      "gate_width": 1.8,
+      "penalty_for_miss": 2.0
+    }
+  ],
+  "photo_targets": [
+    {
+      "id": "target_a",
+      "pos_m": 150,
+      "lane": 1,
+      "size": "large",
+      "required_accuracy": 0.6,
+      "points": 10
+    },
+    {
+      "id": "target_b", 
+      "pos_m": 200,
+      "lane": 4,
+      "size": "medium",
+      "required_accuracy": 0.7,
+      "points": 15
+    },
+    {
+      "id": "target_c",
+      "pos_m": 280,
+      "lane": 2,
+      "size": "small",
+      "required_accuracy": 0.8,
+      "points": 20
+    },
+    {
+      "id": "target_final",
+      "pos_m": 350,
+      "lane": 5,
+      "size": "moving",
+      "required_accuracy": 0.9,
+      "points": 25
+    }
+  ],
+  "environmental_features": [
+    {
+      "type": "checkpoint",
+      "lane": 3,
+      "pos_m": 100,
+      "checkpoint_name": "Obstacle Section"
+    },
+    {
+      "type": "checkpoint",
+      "lane": 3,
+      "pos_m": 200,
+      "checkpoint_name": "Photo Section"
+    },
+    {
+      "type": "checkpoint",
+      "lane": 3,
+      "pos_m": 300,
+      "checkpoint_name": "Final Section"
+    },
+    {
+      "type": "finish_line",
+      "lane": 3,
+      "pos_m": 380,
+      "celebration_effect": true
+    }
+  ]
+}

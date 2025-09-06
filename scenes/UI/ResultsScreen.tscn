@@ -1,0 +1,114 @@
+[gd_scene load_steps=2 format=3 uid="uid://cwpr0ju37qjqr"]
+
+[ext_resource type="Script" uid="uid://lgwksfk8p68p" path="res://scripts/ui/ResultsScreen.gd" id="1_results"]
+
+[node name="ResultsScreen" type="Control"]
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+script = ExtResource("1_results")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0, 0, 0, 0.9)
+
+[node name="ResultsPanel" type="Panel" parent="."]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -250.0
+offset_right = 300.0
+offset_bottom = 250.0
+modulate = Color(0.2, 0.2, 0.3, 1)
+
+[node name="TitleLabel" type="Label" parent="ResultsPanel"]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 60.0
+text = "DAY COMPLETE"
+theme_override_font_sizes/font_size = 32
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="StatsContainer" type="VBoxContainer" parent="ResultsPanel"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = 80.0
+offset_right = -40.0
+offset_bottom = -80.0
+
+[node name="CashEarned" type="Label" parent="ResultsPanel/StatsContainer"]
+layout_mode = 2
+text = "Cash Earned: $0"
+theme_override_font_sizes/font_size = 20
+
+[node name="TotalCash" type="Label" parent="ResultsPanel/StatsContainer"]
+layout_mode = 2
+text = "Total Cash: $0"
+theme_override_font_sizes/font_size = 20
+
+[node name="OrdersCompleted" type="Label" parent="ResultsPanel/StatsContainer"]
+layout_mode = 2
+text = "Orders Delivered: 0"
+theme_override_font_sizes/font_size = 16
+
+[node name="OnTimeDeliveries" type="Label" parent="ResultsPanel/StatsContainer"]
+layout_mode = 2
+text = "On-Time Deliveries: 0"
+theme_override_font_sizes/font_size = 16
+
+[node name="PhotosSubmitted" type="Label" parent="ResultsPanel/StatsContainer"]
+layout_mode = 2
+text = "Photos Submitted: 0"
+theme_override_font_sizes/font_size = 16
+
+[node name="AveragePhotoQuality" type="Label" parent="ResultsPanel/StatsContainer"]
+layout_mode = 2
+text = "Average Photo Quality: 0%"
+theme_override_font_sizes/font_size = 16
+
+[node name="HSeparator" type="HSeparator" parent="ResultsPanel/StatsContainer"]
+layout_mode = 2
+
+[node name="PerformanceRating" type="Label" parent="ResultsPanel/StatsContainer"]
+layout_mode = 2
+text = "Performance: Average"
+theme_override_font_sizes/font_size = 18
+horizontal_alignment = 1
+
+[node name="ButtonContainer" type="HBoxContainer" parent="ResultsPanel"]
+layout_mode = 1
+anchors_preset = 12
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 40.0
+offset_top = -60.0
+offset_right = -40.0
+offset_bottom = -20.0
+
+[node name="ContinueButton" type="Button" parent="ResultsPanel/ButtonContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Continue to Next Day"
+
+[node name="BonusCourseButton" type="Button" parent="ResultsPanel/ButtonContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Bonus Skills Course"
+
+[connection signal="pressed" from="ResultsPanel/ButtonContainer/ContinueButton" to="." method="_on_continue_button_pressed"]
+[connection signal="pressed" from="ResultsPanel/ButtonContainer/BonusCourseButton" to="." method="_on_bonus_course_button_pressed"]
